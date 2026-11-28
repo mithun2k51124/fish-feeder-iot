@@ -1,0 +1,325 @@
+<title>Tank Feeder Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column workbench page. Big live model first, then the decision (which mount), then the build. */
+:root {
+  --bg: #f6f3ee; --panel: #ffffff; --ink: #1b2530; --muted: #5d6874; --line: #ddd6cb;
+  --kraft: #b8865a; --kraft-soft: #efe2d2; --water: #1f7a8c; --water-soft: #dcefF2; --gate: #e0702a;
+  --stage: #e9eef0;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171b; --panel: #1a2026; --ink: #e8ecef; --muted: #9aa6b1; --line: #2c353d;
+  --kraft: #d3a274; --kraft-soft: #2e261d; --water: #5ec2d4; --water-soft: #15323a; --gate: #f08a45;
+  --stage: #0d1215; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12171b; --panel: #1a2026; --ink: #e8ecef; --muted: #9aa6b1; --line: #2c353d;
+  --kraft: #d3a274; --kraft-soft: #2e261d; --water: #5ec2d4; --water-soft: #15323a; --gate: #f08a45;
+  --stage: #0d1215; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55 }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em }
+h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800 }
+h2 { font-size: 26px; font-weight: 700; margin-bottom: 12px }
+h3 { font-size: 18px; font-weight: 700 }
+p { margin: 0; max-width: 68ch }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--water) }
+.lede { color: var(--muted); font-size: 17px; margin-top: 8px }
+header { display: grid; gap: 6px; margin-bottom: 20px }
+section { margin-top: 56px; display: grid; gap: 14px }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums }
+
+/* viewer */
+.stage { position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px; overflow: hidden }
+.stage canvas { display: block; width: 100%; height: min(62vh, 560px); min-height: 360px; touch-action: none }
+.hud { position: absolute; left: 12px; top: 12px; font-family: var(--f-mono); font-size: 13px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; display: flex; gap: 10px; align-items: center }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted) }
+.dot.open { background: var(--gate) }
+.hint { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: var(--muted) }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); flex-wrap: wrap }
+.seg button { border: 0; background: transparent; color: var(--ink); font: 500 14px var(--f-body); padding: 9px 14px; cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
+.btn { border: 1px solid var(--gate); background: var(--gate); color: #fff; font: 600 14px var(--f-body); padding: 9px 16px; border-radius: 8px; cursor: pointer }
+.btn:disabled { opacity: .6; cursor: default }
+.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--muted); cursor: pointer }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--water); outline-offset: 2px }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin-top: 6px }
+.legend span { display: inline-flex; gap: 6px; align-items: center }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,.15) }
+.mountnote { font-size: 15px; color: var(--muted); min-height: 3em }
+
+/* flow */
+.flow { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; counter-reset: s }
+.flow li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 15px; min-width: 0 }
+.flow li::before { content: counter(s); font: 700 13px var(--f-mono); color: var(--gate); display: block; margin-bottom: 4px }
+.flow b { display: block; font-family: var(--f-display); font-size: 16px }
+
+/* mounts */
+.mounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px }
+.mount { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0 }
+.mount .tag { font: 500 12px var(--f-mono); color: var(--water); text-transform: uppercase; letter-spacing: .06em }
+.mount ul { margin: 0; padding-left: 18px; font-size: 15px; color: var(--muted) }
+.mount .use { font-size: 15px }
+
+table { border-collapse: collapse; font-size: 15px; width: 100% }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line) }
+th { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
+td.mono, th.mono { white-space: nowrap }
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px }
+
+.sheet { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto }
+.sheet img { display: block; width: 100%; min-width: 640px; max-width: none }
+.sheets { display: grid; gap: 16px }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 6px }
+
+ol.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: st }
+ol.steps > li { counter-increment: st; display: grid; grid-template-columns: 44px 1fr; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px }
+ol.steps > li::before { content: counter(st, decimal-leading-zero); font: 600 15px var(--f-mono); color: var(--kraft) }
+ol.steps h3 { font-size: 16px; margin-bottom: 4px }
+ol.steps p, ol.steps li li { font-size: 15px; color: var(--muted) }
+ol.steps > li > div { min-width: 0 }
+.code { font-family: var(--f-mono); font-size: 13.5px; background: var(--kraft-soft); padding: 1px 5px; border-radius: 4px; color: var(--ink) }
+.callout { border-left: 3px solid var(--water); background: var(--water-soft); padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 15px }
+.files { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 20px; font-size: 14px }
+.files div { min-width: 0; overflow-wrap: anywhere }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">ESP32 fish feeder · hardware prototype</div>
+    <h1>Tank Feeder Prototype</h1>
+    <p class="lede">A food hopper with a servo paddle gate that works with the firmware as it is (GPIO 18, 0° closed, 90° open for 0.7 s), plus three ways to mount it: on open-top glass, on top of a lid, or beside a lid you can't cut.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="c" aria-label="Interactive 3D model of the feeder"></canvas>
+    <div class="hud mono"><span class="dot" id="dot"></span><span id="state">Servo 0° · closed</span></div>
+    <div class="hint">Drag to orbit · scroll or pinch to zoom</div>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Mount">
+      <button id="m-open_top" aria-pressed="true">1 · Open-top tank</button>
+      <button id="m-lid_top" aria-pressed="false">2 · On the lid</button>
+      <button id="m-side_chute" aria-pressed="false">3 · Side chute</button>
+    </div>
+    <button class="btn" id="feed">Run a feed</button>
+    <label class="chk"><input type="checkbox" id="cut" checked> Cut away side wall</label>
+    <label class="chk"><input type="checkbox" id="tank" checked> Show tank</label>
+  </div>
+  <p class="mountnote" id="mountnote"></p>
+  <div class="legend">
+    <span><i style="background:#c49a6c"></i>Corrugated cardboard</span>
+    <span><i style="background:#e8d6b4"></i>Thin card (funnel, neck)</span>
+    <span><i style="background:#e6782a"></i>Paddle gate</span>
+    <span><i style="background:#286edc"></i>SG90 servo</span>
+    <span><i style="background:#1e1e22"></i>ESP32</span>
+    <span><i style="background:#96683e"></i>Mount</span>
+  </div>
+
+  <section>
+    <div class="eyebrow">How it works</div>
+    <h2>The path of one feed</h2>
+    <ol class="flow">
+      <li><b>Hopper</b>About 250 ml of food in a tall box with a lid.</li>
+      <li><b>Funnel</b>Steep sides (51° and 61°) guide food into the neck.</li>
+      <li><b>Neck</b>An 18 mm square column. Food rests on the paddle below it.</li>
+      <li><b>Gate opens</b><span class="code">feedNow()</span> turns the servo to 90° for 0.7 s and the paddle swings aside.</li>
+      <li><b>Drop</b>Food falls straight down through the floor into the water, then the gate closes.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="eyebrow">Choose a mount</div>
+    <h2>Same feeder, three bases</h2>
+    <div class="mounts">
+      <article class="mount">
+        <span class="tag">Open-top glass, 4–10 mm</span>
+        <h3>1 · Rim clamp</h3>
+        <p class="use">An upside-down U hangs on the back or side glass. Push the glass against the inner leg and fill the outside gap with shims.</p>
+        <ul><li>Only 30 mm of the feeder is over the water, so the opening stays free</li><li>Electronics stay outside the tank</li><li>One clamp fits every glass thickness from 4 to 10 mm</li></ul>
+      </article>
+      <article class="mount">
+        <span class="tag">Lid with a flap, or a plastic lid</span>
+        <h3>2 · Sit on the lid</h3>
+        <p class="use">The feeder stands on a plate with non-slip feet. A short drop tube goes into the feeding flap or a 32 mm hole.</p>
+        <ul><li>Nothing touches the glass</li><li>Lift it off to open the lid (Velcro holds it in place)</li><li>Keep it clear of hot light fittings</li></ul>
+      </article>
+      <article class="mount">
+        <span class="tag">Glass lid you can't cut</span>
+        <h3>3 · Side chute</h3>
+        <p class="use">The rim clamp again, plus a slim chute that drops food through the cable gap at the back, behind the lid.</p>
+        <ul><li>Lid stays untouched</li><li>Needs a gap of at least 14 mm between glass and lid</li><li>Flakes may need the bigger reducer</li></ul>
+      </article>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Glass</th><th>Gap to fill</th><th>Shims for the rim clamp</th></tr></thead>
+        <tbody class="mono">
+          <tr><td>4 mm</td><td>7 mm</td><td>2 shims + 1 layer thin card</td></tr>
+          <tr><td>5 mm</td><td>6 mm</td><td>2 shims</td></tr>
+          <tr><td>6 mm</td><td>5 mm</td><td>1 shim + 2 layers thin card</td></tr>
+          <tr><td>8 mm</td><td>3 mm</td><td>1 shim</td></tr>
+          <tr><td>10 mm</td><td>1 mm</td><td>felt pad or foam tape only</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">2D drawings</div>
+    <h2>Dimensioned sections</h2>
+    <div class="sheets">
+      <figure style="margin:0"><div class="sheet"><img src="__SHEET1__" alt="Sheet 1: side, front and top sections of the feeder with dimensions"></div>
+        <figcaption>Sheet 1 · side, front and top sections. Sizes in mm. Scroll sideways on a phone.</figcaption></figure>
+      <figure style="margin:0"><div class="sheet"><img src="__SHEET2__" alt="Sheet 2: the three mounting options and the clamp detail"></div>
+        <figcaption>Sheet 2 · the three mounts, clamp detail and shim table.</figcaption></figure>
+      <figure style="margin:0"><div class="sheet"><img src="__TPL__" alt="Template page with the four funnel faces and glue tabs"></div>
+        <figcaption>One of the six A4 cut templates (funnel faces). Print the PDF at 100 % and check the 50 mm bar.</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Cardboard build · about 2–3 hours</div>
+    <h2>Build it</h2>
+    <div class="callout">You need: a delivery box (3 mm corrugated), a cereal box, craft knife, steel ruler, hot glue, masking tape, an empty pen for scoring, felt pads, the SG90 servo and the ESP32. Parts are labelled C1–C12 (corrugated) and T1–T14 (thin card) on the templates.</div>
+    <ol class="steps">
+      <li><div><h3>Print and cut</h3><p>Print the template PDF at 100 % (Actual size) and check the black bar measures 50 mm. Stick the pages to cardboard, cut solid lines, score the dashed blue lines with an empty pen. Red dotted lines are guides only.</p></div></li>
+      <li><div><h3>Set the servo to 0° first</h3><p>Plug the servo into the ESP32 (brown GND, red 5V, orange GPIO 18) and power it. The firmware writes 0° on boot. Unplug it and don't turn the shaft by hand after this.</p></div></li>
+      <li><div><h3>Build the tower</h3><p>Glue the front wall C2 on the floor C1 at the FRONT edge, the back wall C3 on its guide line, then the side walls C4 between them. Glue a support strip C6 inside each side wall on the "shelf underside" line.</p></div></li>
+      <li><div><h3>Fit servo and paddle</h3><p>Push the servo shaft-down through the shelf C5 until the tabs rest on it, and glue. Glue the three paddle layers T7 together, hot-glue the horn on at the "shaft" mark, and press it on the shaft with the round end pointing at the neck hole. That is closed.</p></div></li>
+      <li><div><h3>Add the neck</h3><p>Fold T5 into a square tube and push it through the shelf until its bottom is about 1 mm above the paddle (use folded paper as a spacer). Turn the horn by hand to 90° and back: nothing should rub.</p></div></li>
+      <li><div><h3>Install the shelf and funnel</h3><p>Lower the shelf onto the support strips and glue. Glue the funnel faces T1–T4 together, lower it in so the bottom tabs wrap the neck and the top tabs meet the "funnel top edge" line. Tape the inside seams smooth.</p></div></li>
+      <li><div><h3>Electronics bay and lid</h3><p>Put the ESP32 behind the tower, servo cable through the back window. A 470 µF capacitor across 5V and GND stops resets. Fold the bay cover C11 over it. Glue the lid plug C10 under the lid C9.</p></div></li>
+      <li><div><h3>Mount it</h3><p>Option 1: fold the clamp C7 into a U, glue it under the floor with the short leg towards the front, add felt, hang it on the glass and shim the outside gap. Option 2: glue the drop tube T6 into the adapter C12, add feet, stand it over the flap or 32 mm hole. Option 3: clamp as option 1 and glue the chute T8–T11 under the drop opening.</p></div></li>
+      <li><div><h3>Test the portion</h3><p>Fill with 2 tablespoons of food, press FEED 10 times over a cup, and divide by 10. Too much? Drop a reducer (T12 Ø6, T13 Ø8, T14 Ø10) down the funnel onto the neck. Pellets suit Ø6; flakes need Ø10 or none.</p></div></li>
+    </ol>
+    <div class="callout">Cardboard is for proving the shapes. For daily use, print the same parts from the STL files in PETG, and swap the shims for an M4 thumbscrew through the clamp's outer leg.</div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Files</div>
+    <h2>What's in the repo</h2>
+    <div class="files mono">
+      <div>hardware/BUILD_GUIDE.md</div><div>hardware/cad/feeder.scad</div>
+      <div>hardware/stl/ (17 parts + 3 assemblies)</div><div>hardware/model/*.glb</div>
+      <div>hardware/drawings/feeder_drawings_A3.pdf</div><div>hardware/templates/cardboard_templates_A4.pdf</div>
+      <div>hardware/viewer/index.html</div><div>hardware/tools/*.py (rebuild everything)</div>
+    </div>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const GLB = { open_top: "__GLB_open_top__", lid_top: "__GLB_lid_top__", side_chute: "__GLB_side_chute__" };
+const NOTES = {
+  open_top: "Rim clamp on 6 mm glass. The tower sits outside the tank and only the front 30 mm reaches over the water.",
+  lid_top: "Standing on the tank lid. The drop tube goes into the lid's feeding hole; nothing touches the glass.",
+  side_chute: "Clamped on the rim with a glass lid sitting lower. The slim chute drops food through the cable gap behind the lid.",
+};
+const SHAFT_Z = 9;   // servo shaft: CAD y = -9  ->  three z = +9
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+camera.position.set(330, 230, -150);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 55, -10); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(200, 400, -150); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-200, 100, 200); scene.add(fill);
+
+const loader = new GLTFLoader();
+const models = {}; let current = null; let angle = 0;
+const el = (id) => document.getElementById(id);
+
+function b64ToBuf(b64) { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+
+function prep(root) {
+  const pivot = new THREE.Group(); pivot.position.set(0, 0, SHAFT_Z); root.add(pivot);
+  const moving = [];
+  root.traverse((o) => { if (o.name === "gate_paddle" || o.name === "gate_horn") moving.push(o); });
+  moving.forEach((o) => { root.remove(o); o.position.z -= SHAFT_Z; pivot.add(o); });
+  root.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.userData.baseOpacity = o.material.opacity; } });
+  return { root, pivot };
+}
+
+async function load(key) {
+  if (models[key]) return models[key];
+  const gltf = await loader.parseAsync(b64ToBuf(GLB[key]), "");
+  models[key] = prep(gltf.scene); return models[key];
+}
+
+function applyToggles() {
+  if (!current) return;
+  const cut = el("cut").checked, tank = el("tank").checked;
+  current.root.traverse((o) => {
+    if (!o.name) return;
+    if (o.name.startsWith("ctx_")) o.visible = tank;
+    if (o.name === "tower_sides" || o.name === "bay_cover") o.visible = !cut;
+    if (o.name === "tower_front" && o.isMesh) { o.material.transparent = cut; o.material.opacity = cut ? 0.35 : 1; o.material.depthWrite = !cut; }
+  });
+}
+
+async function show(key) {
+  const m = await load(key);
+  if (current) scene.remove(current.root);
+  current = m; scene.add(m.root); setAngle(angle); applyToggles();
+  for (const k of Object.keys(GLB)) el("m-" + k).setAttribute("aria-pressed", String(k === key));
+  el("mountnote").textContent = NOTES[key];
+}
+
+function setAngle(a) {
+  angle = a; if (current) current.pivot.rotation.y = THREE.MathUtils.degToRad(a);
+  el("state").textContent = `Servo ${Math.round(a)}° · ${a > 45 ? "open" : a > 1 ? "moving" : "closed"}`;
+  el("dot").classList.toggle("open", a > 1);
+}
+
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+async function feed() {
+  const b = el("feed"); b.disabled = true; b.textContent = "Feeding…";
+  const tween = (from, to, ms) => new Promise((res) => {
+    if (reduce) { setAngle(to); return res(); }
+    const t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / ms); setAngle(from + (to - from) * (1 - Math.pow(1 - k, 3))); k < 1 ? requestAnimationFrame(step) : res(); };
+    requestAnimationFrame(step);
+  });
+  await tween(0, 90, 180);                       // SG90 moves 90° in roughly 0.15–0.2 s
+  await new Promise((r) => setTimeout(r, 700));  // firmware: delay(700)
+  await tween(90, 0, 180);
+  await new Promise((r) => setTimeout(r, 300));  // firmware: delay(300)
+  b.disabled = false; b.textContent = "Run a feed";
+}
+
+for (const k of Object.keys(GLB)) el("m-" + k).addEventListener("click", () => show(k));
+el("feed").addEventListener("click", feed);
+el("cut").addEventListener("change", applyToggles);
+el("tank").addEventListener("change", applyToggles);
+
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * renderer.getPixelRatio()) || canvas.height !== Math.round(h * renderer.getPixelRatio())) {
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+}
+renderer.setAnimationLoop(() => { resize(); controls.update(); renderer.render(scene, camera); });
+show("open_top");
+</script>

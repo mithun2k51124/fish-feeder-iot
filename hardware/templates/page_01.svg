@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<style>
+ text{font-family:'DejaVu Sans',Arial,sans-serif}
+ .cut{stroke:#111;stroke-width:0.35} .fold{stroke:#1f5fbf;stroke-width:0.35;stroke-dasharray:3 1.5}
+ .guide{stroke:#b44;stroke-width:0.25;stroke-dasharray:1 1;fill:none}
+</style>
+<rect width="210" height="297" fill="#fff"/>
+<text x="10" y="12" font-size="5" font-weight="bold" fill="#111">Fish feeder cardboard templates · page 1 of 6</text>
+<text x="10" y="16.5" font-size="3.2" fill="#555">Material: Corrugated cardboard (about 3 mm). Print at 100 % (Actual size), not "fit to page".</text>
+<text x="10" y="20.5" font-size="3" fill="#555">Score and fold the dashed blue lines. Glue on the tan tabs. Red dotted lines are guides, not cuts.</text>
+<text x="11" y="30" font-size="3.2" font-weight="bold" fill="#111">C2 Tower front wall (water side)</text>
+<g transform="translate(11 32)"><path d="M0.00,0.00 L90.00,0.00 L90.00,143.00 L0.00,143.00 Z" class="cut" fill="#fff"/><text x="45" y="70" font-size="4" text-anchor="middle" fill="#444">FRONT WALL</text><text x="45" y="140" font-size="2.6" text-anchor="middle" fill="#b44">bottom edge (on floor)</text></g>
+<text x="108" y="30" font-size="3.2" font-weight="bold" fill="#111">C3 Tower back wall</text>
+<g transform="translate(108 32)"><path d="M0.00,0.00 L90.00,0.00 L90.00,143.00 L0.00,143.00 Z" class="cut" fill="#fff"/><path d="M15.00,76.00 L75.00,76.00 L75.00,138.00 L15.00,138.00 Z" class="cut" fill="#fff"/><text x="45" y="108" font-size="2.8" text-anchor="middle" fill="#444">cut out: access window</text><text x="45" y="40" font-size="4" text-anchor="middle" fill="#444">BACK WALL</text><text x="45" y="140.5" font-size="2.4" text-anchor="middle" fill="#b44">bottom edge</text></g>
+<rect x="10" y="285" width="50" height="3" fill="#111"/><text x="63" y="287.6" font-size="3" fill="#111">← this bar must measure exactly 50 mm</text><line x1="128" y1="286.5" x2="138" y2="286.5" class="cut"/><text x="140" y="287.6" font-size="3">cut</text><line x1="150" y1="286.5" x2="160" y2="286.5" class="fold"/><text x="162" y="287.6" font-size="3">fold</text><rect x="172" y="285" width="8" height="3" fill="#f3d9a8" stroke="#111" stroke-width="0.2"/><text x="182" y="287.6" font-size="3">glue</text>
+</svg>

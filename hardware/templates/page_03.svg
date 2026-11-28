@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<style>
+ text{font-family:'DejaVu Sans',Arial,sans-serif}
+ .cut{stroke:#111;stroke-width:0.35} .fold{stroke:#1f5fbf;stroke-width:0.35;stroke-dasharray:3 1.5}
+ .guide{stroke:#b44;stroke-width:0.25;stroke-dasharray:1 1;fill:none}
+</style>
+<rect width="210" height="297" fill="#fff"/>
+<text x="10" y="12" font-size="5" font-weight="bold" fill="#111">Fish feeder cardboard templates · page 3 of 6</text>
+<text x="10" y="16.5" font-size="3.2" fill="#555">Material: Corrugated cardboard (about 3 mm). Print at 100 % (Actual size), not "fit to page".</text>
+<text x="10" y="20.5" font-size="3" fill="#555">Score and fold the dashed blue lines. Glue on the tan tabs. Red dotted lines are guides, not cuts.</text>
+<text x="11" y="30" font-size="3.2" font-weight="bold" fill="#111">C1 Floor plate</text>
+<g transform="translate(11 32)"><path d="M0.00,0.00 L90.00,0.00 L90.00,115.00 L0.00,115.00 Z" class="cut" fill="#fff"/><path d="M31.00,3.00 L59.00,3.00 L59.00,25.00 L31.00,25.00 Z" class="cut" fill="#fff"/><text x="45" y="16" font-size="2.6" text-anchor="middle" fill="#444">cut out</text><text x="15" y="8" font-size="3" text-anchor="middle" fill="#b44">FRONT</text><line x1="0.00" y1="75.00" x2="90.00" y2="75.00" class="guide"/><text x="45" y="73.5" font-size="2.6" text-anchor="middle" fill="#b44">tower back wall goes here</text><line x1="0.00" y1="30.00" x2="90.00" y2="30.00" class="guide"/><path d="M15.00,27.00 L75.00,27.00 L75.00,44.00 L15.00,44.00 Z" class="guide" fill="none"/><text x="45" y="37" font-size="2.6" text-anchor="middle" fill="#b44">clamp underneath</text><text x="45" y="49" font-size="2.3" text-anchor="middle" fill="#b44">dotted line above = inner face of the glass</text><text x="45" y="97" font-size="3" text-anchor="middle" fill="#b44">ESP32 bay</text></g>
+<text x="108" y="30" font-size="3.2" font-weight="bold" fill="#111">C12 Lid adapter plate (option 2 only)</text>
+<g transform="translate(108 32)"><path d="M0.00,0.00 L90.00,0.00 L90.00,115.00 L0.00,115.00 Z" class="cut" fill="#fff"/><path d="M35.00,4.00 L55.00,4.00 L55.00,24.00 L35.00,24.00 Z" class="cut" fill="#fff"/><text x="26" y="12" font-size="3" text-anchor="middle" fill="#b44">FRONT</text><path d="M3.00,3.00 L18.00,3.00 L18.00,18.00 L3.00,18.00 Z" class="guide" fill="none"/><path d="M72.00,3.00 L87.00,3.00 L87.00,18.00 L72.00,18.00 Z" class="guide" fill="none"/><path d="M3.00,97.00 L18.00,97.00 L18.00,112.00 L3.00,112.00 Z" class="guide" fill="none"/><path d="M72.00,97.00 L87.00,97.00 L87.00,112.00 L72.00,112.00 Z" class="guide" fill="none"/><text x="45" y="60" font-size="2.8" text-anchor="middle" fill="#b44">glue feet in the 4 corners</text></g>
+<text x="11" y="160" font-size="3.2" font-weight="bold" fill="#111">C7 Rim clamp (fold into a U)</text>
+<g transform="translate(11 162)"><path d="M0.00,0.00 L60.00,0.00 L60.00,87.00 L0.00,87.00 Z" class="cut" fill="#fff"/><line x1="0.00" y1="45.00" x2="60.00" y2="45.00" class="fold"/><line x1="0.00" y1="62.00" x2="60.00" y2="62.00" class="fold"/><text x="30" y="25" font-size="2.8" text-anchor="middle" fill="#444">outer leg (outside tank) 45</text><text x="30" y="55" font-size="2.8" text-anchor="middle" fill="#444">top 17</text><text x="30" y="76" font-size="2.8" text-anchor="middle" fill="#444">inner leg (in tank) 25</text></g>
+<text x="78" y="160" font-size="3.2" font-weight="bold" fill="#111">C9 Hopper lid, top</text>
+<g transform="translate(78 162)"><path d="M0.00,0.00 L90.00,0.00 L90.00,75.00 L0.00,75.00 Z" class="cut" fill="#fff"/></g>
+<rect x="10" y="285" width="50" height="3" fill="#111"/><text x="63" y="287.6" font-size="3" fill="#111">← this bar must measure exactly 50 mm</text><line x1="128" y1="286.5" x2="138" y2="286.5" class="cut"/><text x="140" y="287.6" font-size="3">cut</text><line x1="150" y1="286.5" x2="160" y2="286.5" class="fold"/><text x="162" y="287.6" font-size="3">fold</text><rect x="172" y="285" width="8" height="3" fill="#f3d9a8" stroke="#111" stroke-width="0.2"/><text x="182" y="287.6" font-size="3">glue</text>
+</svg>

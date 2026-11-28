@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<style>
+ text{font-family:'DejaVu Sans',Arial,sans-serif}
+ .cut{stroke:#111;stroke-width:0.35} .fold{stroke:#1f5fbf;stroke-width:0.35;stroke-dasharray:3 1.5}
+ .guide{stroke:#b44;stroke-width:0.25;stroke-dasharray:1 1;fill:none}
+</style>
+<rect width="210" height="297" fill="#fff"/>
+<text x="10" y="12" font-size="5" font-weight="bold" fill="#111">Fish feeder cardboard templates · page 2 of 6</text>
+<text x="10" y="16.5" font-size="3.2" fill="#555">Material: Corrugated cardboard (about 3 mm). Print at 100 % (Actual size), not "fit to page".</text>
+<text x="10" y="20.5" font-size="3" fill="#555">Score and fold the dashed blue lines. Glue on the tan tabs. Red dotted lines are guides, not cuts.</text>
+<text x="11" y="30" font-size="3.2" font-weight="bold" fill="#111">C4 Tower side wall  ×2</text>
+<g transform="translate(11 32)"><path d="M0.00,0.00 L69.00,0.00 L69.00,143.00 L0.00,143.00 Z" class="cut" fill="#fff"/><line x1="0.00" y1="113.00" x2="69.00" y2="113.00" class="guide"/><text x="34.5" y="112" font-size="2.6" text-anchor="middle" fill="#b44">shelf underside</text><line x1="0.00" y1="40.00" x2="69.00" y2="40.00" class="guide"/><text x="34.5" y="39" font-size="2.6" text-anchor="middle" fill="#b44">funnel top edge</text><text x="3" y="70" font-size="2.6" text-anchor="middle" fill="#b44" transform="rotate(-90 3 70)">back</text><text x="66" y="70" font-size="2.6" text-anchor="middle" fill="#b44" transform="rotate(90 66 70)">front</text></g>
+<text x="87" y="30" font-size="3.2" font-weight="bold" fill="#111">C4 Tower side wall  ×2</text>
+<g transform="translate(87 32)"><path d="M0.00,0.00 L69.00,0.00 L69.00,143.00 L0.00,143.00 Z" class="cut" fill="#fff"/><line x1="0.00" y1="113.00" x2="69.00" y2="113.00" class="guide"/><text x="34.5" y="112" font-size="2.6" text-anchor="middle" fill="#b44">shelf underside</text><line x1="0.00" y1="40.00" x2="69.00" y2="40.00" class="guide"/><text x="34.5" y="39" font-size="2.6" text-anchor="middle" fill="#b44">funnel top edge</text><text x="3" y="70" font-size="2.6" text-anchor="middle" fill="#b44" transform="rotate(-90 3 70)">back</text><text x="66" y="70" font-size="2.6" text-anchor="middle" fill="#b44" transform="rotate(90 66 70)">front</text></g>
+<rect x="10" y="285" width="50" height="3" fill="#111"/><text x="63" y="287.6" font-size="3" fill="#111">← this bar must measure exactly 50 mm</text><line x1="128" y1="286.5" x2="138" y2="286.5" class="cut"/><text x="140" y="287.6" font-size="3">cut</text><line x1="150" y1="286.5" x2="160" y2="286.5" class="fold"/><text x="162" y="287.6" font-size="3">fold</text><rect x="172" y="285" width="8" height="3" fill="#f3d9a8" stroke="#111" stroke-width="0.2"/><text x="182" y="287.6" font-size="3">glue</text>
+</svg>
