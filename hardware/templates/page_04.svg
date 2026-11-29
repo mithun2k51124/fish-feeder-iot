@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<style>
+ text{font-family:'DejaVu Sans',Arial,sans-serif}
+ .cut{stroke:#111;stroke-width:0.35} .fold{stroke:#1f5fbf;stroke-width:0.35;stroke-dasharray:3 1.5}
+ .guide{stroke:#b44;stroke-width:0.25;stroke-dasharray:1 1;fill:none}
+</style>
+<rect width="210" height="297" fill="#fff"/>
+<text x="10" y="12" font-size="5" font-weight="bold" fill="#111">Fish feeder cardboard templates · page 4 of 6</text>
+<text x="10" y="16.5" font-size="3.2" fill="#555">Material: Corrugated cardboard (about 3 mm). Print at 100 % (Actual size), not "fit to page".</text>
+<text x="10" y="20.5" font-size="3" fill="#555">Score and fold the dashed blue lines. Glue on the tan tabs. Red dotted lines are guides, not cuts.</text>
+<text x="11" y="30" font-size="3.2" font-weight="bold" fill="#111">C5 Servo shelf</text>
+<g transform="translate(11 32)"><path d="M0.00,0.00 L84.00,0.00 L84.00,69.00 L0.00,69.00 Z" class="cut" fill="#fff"/><path d="M31.50,0.50 L52.50,0.50 L52.50,21.50 L31.50,21.50 Z" class="cut" fill="#fff"/><text x="42" y="13" font-size="2.6" text-anchor="middle" fill="#444">neck</text><path d="M35.70,29.90 L48.30,29.90 L48.30,53.10 L35.70,53.10 Z" class="cut" fill="#fff"/><text x="42" y="43" font-size="2.2" text-anchor="middle" fill="#444">servo</text><circle cx="42" cy="36" r="0.8" class="guide" fill="none"/><text x="54" y="37" font-size="2.4" text-anchor="start" fill="#b44">shaft here</text><text x="15" y="8" font-size="3" text-anchor="middle" fill="#b44">FRONT</text></g>
+<text x="102" y="30" font-size="3.2" font-weight="bold" fill="#111">C10 Hopper lid, plug (glue under C9)</text>
+<g transform="translate(102 32)"><path d="M0.00,0.00 L83.00,0.00 L83.00,68.00 L0.00,68.00 Z" class="cut" fill="#fff"/></g>
+<text x="11" y="114" font-size="3.2" font-weight="bold" fill="#111">C11 ESP32 bay cover (fold, tape the corners)</text>
+<g transform="translate(11 116)"><path d="M40.00,0.00 L130.00,0.00 L130.00,40.00 L170.00,40.00 L170.00,67.00 L0.00,67.00 L0.00,40.00 L40.00,40.00 Z" class="cut" fill="none"/><line x1="40.00" y1="40.00" x2="130.00" y2="40.00" class="fold"/><line x1="40.00" y1="40.00" x2="40.00" y2="67.00" class="fold"/><line x1="130.00" y1="40.00" x2="130.00" y2="67.00" class="fold"/><path d="M79.00,59.00 L91.00,59.00 L91.00,67.00 L79.00,67.00 Z" class="cut" fill="#fff"/><text x="85" y="57.5" font-size="2.4" text-anchor="middle" fill="#444">USB</text><text x="85" y="20" font-size="3" text-anchor="middle" fill="#444">top (40 deep)</text><text x="85" y="52" font-size="3" text-anchor="middle" fill="#444">back</text><text x="20" y="55" font-size="3" text-anchor="middle" fill="#444">side</text><text x="150" y="55" font-size="3" text-anchor="middle" fill="#444">side</text><text x="85" y="31" font-size="2.4" text-anchor="middle" fill="#b44">open side faces the tower</text></g>
+<text x="11" y="196" font-size="3.2" font-weight="bold" fill="#111">C8 Shim (stack to fill the gap)  ×3</text>
+<g transform="translate(11 198)"><path d="M0.00,0.00 L60.00,0.00 L60.00,25.00 L0.00,25.00 Z" class="cut" fill="#fff"/></g>
+<text x="78.9" y="196" font-size="3.2" font-weight="bold" fill="#111">C6 Shelf support strip  ×2</text>
+<g transform="translate(78.9 198)"><path d="M0.00,0.00 L69.00,0.00 L69.00,8.00 L0.00,8.00 Z" class="cut" fill="#fff"/></g>
+<rect x="10" y="285" width="50" height="3" fill="#111"/><text x="63" y="287.6" font-size="3" fill="#111">← this bar must measure exactly 50 mm</text><line x1="128" y1="286.5" x2="138" y2="286.5" class="cut"/><text x="140" y="287.6" font-size="3">cut</text><line x1="150" y1="286.5" x2="160" y2="286.5" class="fold"/><text x="162" y="287.6" font-size="3">fold</text><rect x="172" y="285" width="8" height="3" fill="#f3d9a8" stroke="#111" stroke-width="0.2"/><text x="182" y="287.6" font-size="3">glue</text>
+</svg>
