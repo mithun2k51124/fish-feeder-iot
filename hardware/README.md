@@ -22,6 +22,7 @@ Food drops **straight down** from the gate into the water in all three, which is
 | `cad/feeder.scad` | Parametric OpenSCAD model (all sizes are named variables at the top) |
 | `stl/` | One STL per part, plus the three full assemblies |
 | `model/*.glb` | Coloured 3D scenes for each mount, viewable in any glTF viewer |
+| `renders/` | Pictures of the feeder on a glass tank from several angles (open-top and lid versions) |
 | `viewer/index.html` | Offline interactive 3D viewer (open in a browser) |
 | `drawings/` | Dimensioned A3 drawings: sheet 1 (core sections), sheet 2 (mount options). SVG, PNG and PDF |
 | `templates/cardboard_templates_A4.pdf` | 1:1 cut templates on A4 with cut, fold and glue lines (6 pages) |

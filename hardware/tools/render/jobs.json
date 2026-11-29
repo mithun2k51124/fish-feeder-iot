@@ -1,0 +1,146 @@
+[
+ {
+  "name": "open_01_front_three_quarter",
+  "variant": "open_top",
+  "pos": [
+   -650,
+   260,
+   -950
+  ],
+  "look": [
+   -60,
+   -80,
+   -120
+  ]
+ },
+ {
+  "name": "open_02_front",
+  "variant": "open_top",
+  "pos": [
+   -80,
+   -40,
+   -1050
+  ],
+  "look": [
+   -80,
+   -90,
+   -120
+  ]
+ },
+ {
+  "name": "open_03_side",
+  "variant": "open_top",
+  "pos": [
+   900,
+   40,
+   -160
+  ],
+  "look": [
+   0,
+   -70,
+   -150
+  ]
+ },
+ {
+  "name": "open_04_top",
+  "variant": "open_top",
+  "pos": [
+   -80,
+   1150,
+   -160.5
+  ],
+  "look": [
+   -80,
+   0,
+   -160
+  ]
+ },
+ {
+  "name": "open_05_rear",
+  "variant": "open_top",
+  "pos": [
+   420,
+   260,
+   520
+  ],
+  "look": [
+   0,
+   10,
+   0
+  ]
+ },
+ {
+  "name": "open_06_closeup_feeding",
+  "variant": "open_top",
+  "opts": {
+   "open": true,
+   "feed": true
+  },
+  "pos": [
+   240,
+   110,
+   -300
+  ],
+  "look": [
+   0,
+   20,
+   -10
+  ]
+ },
+ {
+  "name": "lid_01_front_three_quarter",
+  "variant": "lid_top",
+  "pos": [
+   -650,
+   260,
+   -950
+  ],
+  "look": [
+   -60,
+   -80,
+   -120
+  ]
+ },
+ {
+  "name": "lid_02_side",
+  "variant": "lid_top",
+  "pos": [
+   900,
+   40,
+   -160
+  ],
+  "look": [
+   0,
+   -70,
+   -150
+  ]
+ },
+ {
+  "name": "lid_03_rear",
+  "variant": "lid_top",
+  "pos": [
+   420,
+   260,
+   520
+  ],
+  "look": [
+   0,
+   10,
+   0
+  ]
+ },
+ {
+  "name": "lid_04_closeup",
+  "variant": "lid_top",
+  "pos": [
+   240,
+   130,
+   -300
+  ],
+  "look": [
+   0,
+   30,
+   -10
+  ]
+ }
+]

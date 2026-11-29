@@ -1,0 +1,79 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<canvas id="c" width="1600" height="1000"></canvas>
+<script type="importmap">{"imports":{"three":"https://r.local/three/build/three.module.js","three/addons/":"https://r.local/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const W=1600,H=1000;
+const canvas=document.getElementById("c");
+const r=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+r.setSize(W,H,false); r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(r); scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+// background gradient
+const bgc=document.createElement("canvas"); bgc.width=2; bgc.height=256; const g=bgc.getContext("2d");
+const gr=g.createLinearGradient(0,0,0,256); gr.addColorStop(0,"#eef2f4"); gr.addColorStop(1,"#c9d2d8"); g.fillStyle=gr; g.fillRect(0,0,2,256);
+scene.background=new THREE.CanvasTexture(bgc);
+scene.add(new THREE.HemisphereLight(0xffffff,0x667788,0.6));
+const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(-400,900,-500); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-700,right:700,top:700,bottom:-700,near:10,far:3000}); scene.add(sun);
+// CAD (x,y,z) -> three (x, z, -y)
+const P=(x,y,z)=>new THREE.Vector3(x,z,-y);
+function box(x0,x1,y0,y1,z0,z1,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),mat);m.position.copy(P((x0+x1)/2,(y0+y1)/2,(z0+z1)/2));m.castShadow=m.receiveShadow=true;scene.add(m);return m;}
+const glassM=new THREE.MeshPhysicalMaterial({color:0xd8f0f4,transparent:true,opacity:0.18,roughness:0.05,metalness:0,depthWrite:false,side:THREE.DoubleSide});
+const edgeM=new THREE.MeshStandardMaterial({color:0x9fc9d0,transparent:true,opacity:0.55,roughness:0.2});
+const waterM=new THREE.MeshPhysicalMaterial({color:0x5fa9c9,transparent:true,opacity:0.28,roughness:0.1,depthWrite:false});
+const X0=-330,X1=170,YF=300,ZB=-320,T=6;
+// glass panels
+const panels=[[X0,X1,-T,0,ZB,0],[X0,X1,YF-T,YF,ZB,0],[X0,X0+T,-T,YF,ZB,0],[X1-T,X1,-T,YF,ZB,0],[X0,X1,-T,YF,ZB-T,ZB]];
+const glassMeshes=panels.map(p=>{const m=box(...p,glassM);m.castShadow=false;m.renderOrder=2;return m;});
+// silicone edges
+for(const [x,y] of [[X0,-T],[X1-T,-T],[X0,YF-T],[X1-T,YF-T]]) box(x,x+T,y,y+T,ZB,0,edgeM).castShadow=false;
+// water
+const water=box(X0+T,X1-T,0,YF-T,ZB,-30,waterM); water.castShadow=false; water.renderOrder=1;
+const surf=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0-2*T,YF-T),new THREE.MeshPhysicalMaterial({color:0x9fd3e6,transparent:true,opacity:0.35,roughness:0.05,depthWrite:false}));
+surf.rotation.x=-Math.PI/2; surf.position.copy(P((X0+X1)/2,(YF-T)/2,-30)); scene.add(surf);
+// gravel & decor
+const gravel=box(X0+T,X1-T,0,YF-T,ZB,ZB+30,new THREE.MeshStandardMaterial({color:0xb79a74,roughness:1}));
+const rng=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+const rockM=new THREE.MeshStandardMaterial({color:0x6f6a64,roughness:0.9});
+for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(18+rng()*22,0),rockM);m.position.copy(P(X0+40+rng()*(X1-X0-80),40+rng()*200,ZB+35));m.rotation.set(rng()*3,rng()*3,0);m.scale.y=0.7;m.castShadow=true;scene.add(m);}
+const plantM=new THREE.MeshStandardMaterial({color:0x3f8f4a,roughness:0.8});
+for(let i=0;i<14;i++){const h=80+rng()*150;const m=new THREE.Mesh(new THREE.ConeGeometry(4+rng()*5,h,6),plantM);const x=X0+20+rng()*(X1-X0-40),y=10+rng()*90;m.position.copy(P(x,y,ZB+30+h/2));m.rotation.z=(rng()-0.5)*0.3;m.castShadow=false;scene.add(m);}
+// fish
+function fish(x,y,z,s,col,rot){const grp=new THREE.Group();const mat=new THREE.MeshStandardMaterial({color:col,roughness:0.5});
+ const b=new THREE.Mesh(new THREE.SphereGeometry(10,20,14),mat);b.scale.set(2.2*s,1.2*s,0.7*s);grp.add(b);
+ const t=new THREE.Mesh(new THREE.ConeGeometry(9*s,16*s,3),mat);t.rotation.z=Math.PI/2;t.position.x=-26*s;grp.add(t);
+ grp.position.copy(P(x,y,z));grp.rotation.y=rot;scene.add(grp);}
+fish(-160,150,-150,1,0xf08a2a,0.4); fish(40,200,-210,0.8,0xe8452e,-2.6); fish(-60,90,-110,0.9,0xf5b72d,2.9);
+// table
+const table=box(X0-500,X1+500,-500,YF+500,ZB-T-40,ZB-T,new THREE.MeshStandardMaterial({color:0x6b4f3a,roughness:0.7}));
+// lid (optional)
+const lidShape=new THREE.Shape();lidShape.moveTo(X0,-T);lidShape.lineTo(X1,-T);lidShape.lineTo(X1,YF);lidShape.lineTo(X0,YF);
+const hole=new THREE.Path();hole.absarc(0,16,16,0,Math.PI*2,true);lidShape.holes.push(hole);
+const lid=new THREE.Mesh(new THREE.ExtrudeGeometry(lidShape,{depth:4,bevelEnabled:false}),new THREE.MeshPhysicalMaterial({color:0x2b3238,transparent:true,opacity:0.55,roughness:0.3,depthWrite:false}));
+lid.rotation.x=-Math.PI/2; // shape xy -> three x,-z ; extrude along +z -> +y
+lid.position.y=0; lid.renderOrder=3; scene.add(lid); lid.visible=false;
+// pellets
+const pelM=new THREE.MeshStandardMaterial({color:0x8a4b1e,roughness:0.8}); const pellets=new THREE.Group(); scene.add(pellets);
+for(let i=0;i<22;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1.6,8,6),pelM);m.position.copy(P((rng()-0.5)*14,10+rng()*14,-35+rng()*30));pellets.add(m);}
+for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1.6,8,6),pelM);m.position.copy(P((rng()-0.5)*40,8+rng()*30,-30.5));pellets.add(m);}
+pellets.visible=false;
+
+const loader=new GLTFLoader(); let feeder=null;
+window.setup=async(variant,{open=false,feed=false}={})=>{
+  if(feeder) scene.remove(feeder);
+  const gl=await loader.loadAsync(`https://r.local/glb/feeder_${variant}.glb`); feeder=gl.scene;
+  const rm=[]; feeder.traverse(o=>{ if(o.name.startsWith("ctx_")) rm.push(o); if(o.isMesh){o.castShadow=o.receiveShadow=true; o.material.side=THREE.DoubleSide;} });
+  rm.forEach(o=>o.parent.remove(o));
+  if(open){ feeder.traverse(o=>{ if(o.name==="gate_paddle"||o.name==="gate_horn"){ o.geometry=o.geometry.clone(); o.geometry.translate(0,0,-9); o.geometry.rotateY(Math.PI/2); o.geometry.translate(0,0,9);} }); }
+  scene.add(feeder);
+  const lidOn = variant==="lid_top"; lid.visible=lidOn;
+  // lid variant: lid sits on top of the glass at z 0..4 (feeder model already raised)
+  pellets.visible=feed; pellets.position.y = lidOn ? -20 : 0;
+};
+window.shot=(pos,look,fov=35)=>{const cam=new THREE.PerspectiveCamera(fov,W/H,1,6000);cam.position.set(...pos);cam.lookAt(...look);r.render(scene,cam);return canvas.toDataURL("image/png");};
+window.ready=true;
+</script></body></html>
