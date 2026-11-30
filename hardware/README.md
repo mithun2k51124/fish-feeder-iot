@@ -18,6 +18,7 @@ Food drops **straight down** from the gate into the water in all three, which is
 
 | Path | What it is |
 |---|---|
+| `manual/feeder_cardboard_build_manual.pdf` | Printable 19-page A4 manual: cut list, how to cut each piece, assembly steps with pictures, 1:1 templates |
 | `BUILD_GUIDE.md` | Step-by-step cardboard build, mount choice, shim table, tuning |
 | `cad/feeder.scad` | Parametric OpenSCAD model (all sizes are named variables at the top) |
 | `stl/` | One STL per part, plus the three full assemblies |

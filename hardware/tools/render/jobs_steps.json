@@ -1,0 +1,248 @@
+[
+ {
+  "name": "step_01_floor",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "only": [
+    "floor"
+   ],
+   "tableZ": 3
+  },
+  "pos": [
+   150,
+   170,
+   -170
+  ],
+  "look": [
+   0,
+   0,
+   25
+  ]
+ },
+ {
+  "name": "step_02_front_back",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "only": [
+    "floor",
+    "tower_front",
+    "tower_back"
+   ],
+   "tableZ": 3
+  },
+  "pos": [
+   210,
+   190,
+   -230
+  ],
+  "look": [
+   0,
+   65,
+   15
+  ]
+ },
+ {
+  "name": "step_03_sides_supports",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "only": [
+    "floor",
+    "tower_front",
+    "tower_back",
+    "tower_sides",
+    "shelf_supports"
+   ],
+   "ghost": [
+    "tower_sides"
+   ],
+   "tableZ": 3
+  },
+  "pos": [
+   210,
+   190,
+   -230
+  ],
+  "look": [
+   0,
+   65,
+   15
+  ]
+ },
+ {
+  "name": "step_04_shelf_servo",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "only": [
+    "shelf",
+    "servo",
+    "gate_horn",
+    "gate_paddle",
+    "neck"
+   ],
+   "tableZ": 24
+  },
+  "pos": [
+   95,
+   95,
+   -120
+  ],
+  "look": [
+   0,
+   35,
+   -5
+  ]
+ },
+ {
+  "name": "step_05_shelf_in_tower",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "only": [
+    "floor",
+    "tower_front",
+    "tower_back",
+    "tower_sides",
+    "shelf_supports",
+    "shelf",
+    "servo",
+    "gate_horn",
+    "gate_paddle",
+    "neck"
+   ],
+   "ghost": [
+    "tower_sides",
+    "tower_front"
+   ],
+   "tableZ": 3
+  },
+  "pos": [
+   190,
+   150,
+   -200
+  ],
+  "look": [
+   0,
+   45,
+   10
+  ]
+ },
+ {
+  "name": "step_06_funnel",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "only": [
+    "floor",
+    "tower_front",
+    "tower_back",
+    "tower_sides",
+    "shelf_supports",
+    "shelf",
+    "servo",
+    "gate_horn",
+    "gate_paddle",
+    "neck",
+    "funnel"
+   ],
+   "ghost": [
+    "tower_sides",
+    "tower_front"
+   ],
+   "tableZ": 3
+  },
+  "pos": [
+   210,
+   210,
+   -230
+  ],
+  "look": [
+   0,
+   75,
+   10
+  ]
+ },
+ {
+  "name": "step_07_complete",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "only": [
+    "floor",
+    "tower_front",
+    "tower_back",
+    "tower_sides",
+    "shelf_supports",
+    "shelf",
+    "servo",
+    "gate_horn",
+    "gate_paddle",
+    "neck",
+    "funnel",
+    "hopper_lid",
+    "bay_cover",
+    "esp32"
+   ],
+   "tableZ": 3
+  },
+  "pos": [
+   -190,
+   200,
+   250
+  ],
+  "look": [
+   0,
+   70,
+   10
+  ]
+ },
+ {
+  "name": "step_08_clamp",
+  "variant": "open_top",
+  "opts": {
+   "tank": false,
+   "tableZ": -45
+  },
+  "pos": [
+   200,
+   60,
+   -170
+  ],
+  "look": [
+   0,
+   0,
+   10
+  ]
+ },
+ {
+  "name": "step_09_mounted",
+  "variant": "open_top",
+  "pos": [
+   -650,
+   260,
+   -950
+  ],
+  "look": [
+   -60,
+   -80,
+   -120
+  ]
+ },
+ {
+  "name": "step_09b_lid",
+  "variant": "lid_top",
+  "pos": [
+   240,
+   130,
+   -300
+  ],
+  "look": [
+   0,
+   30,
+   -10
+  ]
+ }
+]

@@ -62,14 +62,19 @@ for(let i=0;i<22;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1.6,8,6),p
 for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(1.6,8,6),pelM);m.position.copy(P((rng()-0.5)*40,8+rng()*30,-30.5));pellets.add(m);}
 pellets.visible=false;
 
+const tankObjs=scene.children.filter(o=>o!==table && o!==lid && o!==pellets && (o.isMesh||o.isGroup));
 const loader=new GLTFLoader(); let feeder=null;
-window.setup=async(variant,{open=false,feed=false}={})=>{
+window.setup=async(variant,{open=false,feed=false,only=null,ghost=[],tank=true,tableZ=null}={})=>{
   if(feeder) scene.remove(feeder);
   const gl=await loader.loadAsync(`https://r.local/glb/feeder_${variant}.glb`); feeder=gl.scene;
   const rm=[]; feeder.traverse(o=>{ if(o.name.startsWith("ctx_")) rm.push(o); if(o.isMesh){o.castShadow=o.receiveShadow=true; o.material.side=THREE.DoubleSide;} });
   rm.forEach(o=>o.parent.remove(o));
   if(open){ feeder.traverse(o=>{ if(o.name==="gate_paddle"||o.name==="gate_horn"){ o.geometry=o.geometry.clone(); o.geometry.translate(0,0,-9); o.geometry.rotateY(Math.PI/2); o.geometry.translate(0,0,9);} }); }
+  if(only){ feeder.traverse(o=>{ if(o.isMesh){ const n=o.name||o.parent.name; o.visible = only.includes(n); } }); }
+  feeder.traverse(o=>{ if(o.isMesh && ghost.includes(o.name)){ o.material=o.material.clone(); o.material.transparent=true; o.material.opacity=0.25; o.material.depthWrite=false; o.castShadow=false; } });
   scene.add(feeder);
+  tankObjs.forEach(o=>o.visible=tank);
+  table.position.y = tank ? (ZB-T-20) : (tableZ!==null ? tableZ-20 : -66);
   const lidOn = variant==="lid_top"; lid.visible=lidOn;
   // lid variant: lid sits on top of the glass at z 0..4 (feeder model already raised)
   pellets.visible=feed; pellets.position.y = lidOn ? -20 : 0;
