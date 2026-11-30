@@ -8,24 +8,11 @@ build_templates.py, and Playwright with Chromium (Node).
 import os, re, sys, json, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_templates as bt
+import cutpages
 
 HW = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN = os.path.join(HW, "manual")
 P = {p.code: p for p in bt.parts}
-SCALE = 0.5   # drawings on the cut pages are half size
-
-def piece(code, title, qty, size, note="", color="#e9c9a0"):
-    """One cut-list tile: half-size drawing + big cm label."""
-    p = P[code]
-    body = "".join(e for e in p.el if not e.startswith("<text"))
-    body = body.replace('fill="#fff"', 'fill="#ffffff"')
-    pad = 2
-    w, h = p.w + 2*pad, p.h + 2*pad
-    svg = (f'<svg viewBox="{-pad} {-pad} {w} {h}" style="width:{w*SCALE:.1f}mm;height:{h*SCALE:.1f}mm">' +
-           (f'<rect x="0" y="0" width="{p.w}" height="{p.h}" fill="{color}" opacity="0.55"/>' if code.startswith("C") and code != "C11" else "") + f'{body}</svg>')
-    q = f'<span class="qty">×{qty}</span>' if qty > 1 else ""
-    return (f'<div class="tile"><div class="draw">{svg}</div><div class="lab"><b>{title}</b>{q}'
-            f'<div class="size">{size}</div>' + (f'<div class="note">{note}</div>' if note else "") + '</div></div>')
 
 CSS = """
 @page { size: A4 landscape; margin: 10mm 12mm }
@@ -78,35 +65,7 @@ def build():
 <figure><img src="simple_img/video_31.jpg"><figcaption><b class="n">2</b>Press FEED: the servo turns and the paddle swings away.</figcaption></figure>
 <figure><img src="simple_img/video_35.jpg"><figcaption><b class="n">3</b>Food drops into the water. The paddle closes again.</figcaption></figure>
 </div></div>""")
-    key = ('<div class="key">Drawings are half size. Cut on the solid line<i style="border-top:0.5mm solid #111"></i>'
-           ' fold on the dashed line<i style="border-top:0.5mm dashed #1f5fbf"></i> white box = cut it out.'
-           ' Real-size templates to trace: cardboard_templates_A4.pdf</div>')
-    # 3. cut: walls
-    H.append('<div class="page"><h2>Cut 1 · From the cardboard box (big pieces)</h2>' + key + '<div class="tiles">'
-             + piece("C1", "Floor", 1, "9 × 11.5 cm", "Hole 2.8 × 2.2 cm, 0.3 cm from the front edge, in the middle")
-             + piece("C2", "Front wall", 1, "9 × 14.3 cm")
-             + piece("C3", "Back wall", 1, "9 × 14.3 cm", "Window 6 × 6.2 cm, 0.5 cm up from the bottom")
-             + piece("C4", "Side wall", 2, "6.9 × 14.3 cm", "Pencil line 3 cm up from the bottom")
-             + '</div></div>')
-    # 4. cut: small corrugated
-    H.append('<div class="page"><h2>Cut 2 · From the cardboard box (small pieces)</h2>' + key + '<div class="tiles">'
-             + piece("C5", "Servo shelf", 1, "8.4 × 6.9 cm", "Notch 2.1 × 2.1 cm at the front. Servo slot 1.3 × 2.3 cm, 3 cm from the front (check it fits your servo)")
-             + piece("C7", "Clamp", 1, "6 × 8.7 cm", "Fold at 4.5 cm and 6.2 cm")
-             + piece("C9", "Lid", 1, "9 × 7.5 cm")
-             + piece("C10", "Lid plug", 1, "8.3 × 6.8 cm")
-             + piece("C11", "Electronics cover", 1, "17 × 6.7 cm", "T shape: top part 9 × 4 cm")
-             + piece("C8", "Shim", 3, "6 × 2.5 cm")
-             + piece("C6", "Strip", 2, "6.9 × 0.8 cm")
-             + '</div></div>')
-    # 5. cut: thin card
-    H.append('<div class="page"><h2>Cut 3 · From the cereal box (thin card)</h2>' + key.replace("Drawings are half size.", "Drawings are half size. The tan flaps are glue tabs.") + '<div class="tiles">'
-             + piece("T1", "Funnel back", 1, "8.4 top · 2 bottom · 7.7 tall", "", "#f4e6cc")
-             + piece("T2", "Funnel front", 1, "8.4 top · 2 bottom · 6 tall", "", "#f4e6cc")
-             + piece("T3", "Funnel right", 1, "6.9 top · 2 bottom · 6.8 tall", "", "#f4e6cc")
-             + piece("T4", "Funnel left", 1, "6.9 top · 2 bottom · 6.8 tall", "", "#f4e6cc")
-             + piece("T5", "Neck strip", 1, "8.8 × 2.6 cm", "Fold every 2 cm", "#f4e6cc")
-             + piece("T7", "Paddle", 3, "2.8 × 4.7 cm", "Glue the 3 together so it is stiff", "#f4e6cc")
-             + '</div><div class="key">The funnel pieces are easiest to trace from the real-size template (page 5 of cardboard_templates_A4.pdf).</div></div>')
+    H.extend(cutpages.pages())
     # build steps, 2 per page
     S = [
      ("s01_walls", "Glue the <b>front wall</b> on the front edge of the floor, and the <b>back wall</b> 7.5 cm behind it."),
@@ -137,7 +96,7 @@ def build():
 <div class="tip" style="margin-bottom:4mm"><b>Too much food?</b> Drop a small card square with a 0.6–1 cm hole onto the neck.</div>
 <div class="tip" style="margin-bottom:4mm"><b>No food comes out?</b> Tap the box. Flakes stick more than pellets.</div>
 <div class="tip"><b>Paddle rubs?</b> Lift the neck tube a tiny bit.</div></div></div></div>""")
-    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{''.join(H)}</body></html>"
+    return f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}{cutpages.CSS}</style></head><body>{''.join(H)}</body></html>"
 
 if __name__ == "__main__":
     src = os.path.join(MAN, "simple_guide.html"); open(src, "w").write(build())
